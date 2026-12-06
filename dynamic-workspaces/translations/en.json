@@ -23,6 +23,8 @@
   "settings.gap.label": "Gap",
   "settings.hide_first.label": "Hide First Workspace",
   "settings.hide_last.label": "Hide Last Workspace",
+  "settings.inactive_height.description": "Height of unfocused workspaces relative to the focused one, from 0.5 to 1.0. 1.0 keeps the same size.",
+  "settings.inactive_height.label": "Inactive Block Height",
   "settings.inactive_length.label": "Inactive Pill Length",
   "settings.inactive_padding.label": "Inactive Pill Padding",
   "settings.min_workspaces.description": "Always show at least this many workspaces, even if they don't exist yet. 0 shows only the existing ones.",

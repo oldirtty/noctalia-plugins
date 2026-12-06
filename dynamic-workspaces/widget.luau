@@ -248,6 +248,7 @@ local function readConfig()
     fontMin = noctalia.getConfig("font_min"),
     fontSize = noctalia.getConfig("font_size"),
     blockHeight = noctalia.getConfig("block_height"),
+    inactiveHeight = noctalia.getConfig("inactive_height"),
     showUnderline = noctalia.getConfig("show_underline"),
     underlineWidth = noctalia.getConfig("underline_width"),
     underlinePosition = noctalia.getConfig("underline_position"),
@@ -343,6 +344,9 @@ local function buildChip(ws, layout, cfg)
     and snapUi(layout, layout.thickness * lerp(cfg.inactiveLength, cfg.activeLength, eased))
     or nil
 
+  -- Unfocused chips shrink to inactiveHeight of the focused one and grow back as they gain focus
+  local thickness = snapUi(layout, layout.thickness * lerp(cfg.inactiveHeight, 1, eased))
+
   local alpha = (palette.bg == TRANSPARENT) and 0 or cfg.backgroundOpacity
   local fill = withAlpha(palette.bg, alpha)
 
@@ -365,7 +369,7 @@ local function buildChip(ws, layout, cfg)
 
   local fontSize = nil
   if cfg.fontMode == "Auto" then
-    local innerRoom = layout.thickness - 2 * lineHeight
+    local innerRoom = thickness - 2 * lineHeight
     fontSize = math.max(cfg.fontMin, math.floor(innerRoom * FONT_RATIO + 0.5))
   elseif cfg.fontMode == "Fixed" then
     fontSize = cfg.fontSize
@@ -403,10 +407,10 @@ local function buildChip(ws, layout, cfg)
   local props = {
     key = key,
     fill = fill,
-    radius = math.min(cfg.radius, layout.thickness / 2),
+    radius = math.min(cfg.radius, thickness / 2),
     clip = pillMode, -- a fixed length is a hard limit: whatever does not fit is cut
     paddingH = lineWidth > 0 and 0 or paddingH,
-    [layout.sizeProp] = layout.thickness,
+    [layout.sizeProp] = thickness,
     align = lineWidth > 0 and "stretch" or "center",
     justify = "center",
     onHover = "",

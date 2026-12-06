@@ -136,6 +136,16 @@ max = 1.0
 step = 0.05
 
 [[widget.setting]]
+key = "inactive_height"
+type = "double"
+label_key = "settings.inactive_height.label"
+description_key = "settings.inactive_height.description"
+default = 1.0
+min = 0.5
+max = 1.0
+step = 0.05
+
+[[widget.setting]]
 key       = "show_underline"
 type      = "bool"
 label_key = "settings.show_underline.label"
