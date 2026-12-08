@@ -1,48 +1,117 @@
 {
-  "settings.active_length.label": "Comprimento da Pílula Ativa",
-  "settings.active_padding.label": "Espaçamento da Pílula Ativa",
-  "settings.animation_duration.description": "Quanto tempo um bloco leva para crescer ou encolher quando o workspace ativo muda. 0 desativa a animação.",
-  "settings.animation_duration.label": "Duração da Animação (ms)",
-  "settings.background_opacity.label": "Opacidade do Fundo",
-  "settings.block_height.description": "Altura da barra, de 0.3 a 1.0.",
-  "settings.block_height.label": "Altura do Bloco",
-  "settings.custom_labels.description": "Uma entrada por workspace, em ordem. Workspaces além da lista mostram o próprio número.",
-  "settings.custom_labels.label": "Rótulos Personalizados dos Workspaces",
-  "settings.empty_background.label": "Fundo Vazio",
-  "settings.empty_foreground.label": "Texto Vazio",
-  "settings.empty_underline.label": "Sublinhado Vazio",
-  "settings.focused_background.label": "Fundo em Foco",
-  "settings.focused_foreground.label": "Texto em Foco",
-  "settings.focused_underline.label": "Sublinhado em Foco",
-  "settings.font_min.label": "Tamanho Mínimo da Fonte",
-  "settings.font_mode.auto": "Automático (ajusta ao bloco)",
-  "settings.font_mode.default": "Padrão da barra",
-  "settings.font_mode.fixed": "Fixo",
-  "settings.font_mode.label": "Tamanho da Fonte",
-  "settings.font_size.label": "Tamanho da Fonte",
-  "settings.gap.label": "Espaço Entre Blocos",
-  "settings.hide_first.label": "Ocultar Primeiro Workspace",
-  "settings.hide_last.label": "Ocultar Último Workspace",
-  "settings.inactive_height.description": "Altura dos workspaces sem foco em relação ao focado, de 0.5 a 1.0. 1.0 mantém o mesmo tamanho.",
-  "settings.inactive_height.label": "Altura do Bloco Inativo",
-  "settings.inactive_length.label": "Comprimento da Pílula Inativa",
-  "settings.inactive_padding.label": "Espaçamento da Pílula Inativa",
-  "settings.min_workspaces.description": "Sempre mostra pelo menos essa quantidade de workspaces, mesmo que ainda não existam. 0 mostra apenas os existentes.",
-  "settings.min_workspaces.label": "Mínimo de Workspaces",
-  "settings.occupied_background.label": "Fundo Ocupado",
-  "settings.occupied_foreground.label": "Texto Ocupado",
-  "settings.occupied_underline.label": "Sublinhado Ocupado",
-  "settings.pill_length.description": "Comprimento mínimo como múltiplo da altura da pílula; rótulos podem ultrapassar esse valor.",
-  "settings.pill_size_mode.fit_content": "Ajustar ao Conteúdo",
-  "settings.pill_size_mode.fixed_length": "Comprimento Fixo",
-  "settings.pill_size_mode.label": "Modo de Tamanho da Pílula",
-  "settings.radius.label": "Raio do Bloco",
-  "settings.show_label.label": "Mostrar Rótulo",
-  "settings.show_underline.label": "Mostrar Sublinhado",
-  "settings.state_color.description": "Transparente mantém a cor de texto padrão, sem destaque.",
-  "settings.underline_position.bottom": "Embaixo",
-  "settings.underline_position.label": "Posição do sublinhado",
-  "settings.underline_position.top": "Em cima",
-  "settings.underline_width.description": "Em pixels, em passos de 0.5; 0 desativa o sublinhado. Disponível apenas com altura total do bloco.",
-  "settings.underline_width.label": "Espessura do Sublinhado"
+  "settings": {
+    "active_length": {
+      "label": "Comprimento da Pílula Ativa"
+    },
+    "active_padding": {
+      "label": "Espaçamento da Pílula Ativa"
+    },
+    "animation_duration": {
+      "description": "Quanto tempo um bloco leva para crescer ou encolher quando o workspace ativo muda. 0 desativa a animação.",
+      "label": "Duração da Animação (ms)"
+    },
+    "background_opacity": {
+      "label": "Opacidade do Fundo"
+    },
+    "block_height": {
+      "description": "Altura da barra, de 0.3 a 1.0.",
+      "label": "Altura do Bloco"
+    },
+    "custom_labels": {
+      "description": "Uma entrada por workspace, em ordem. Workspaces além da lista mostram o próprio número.",
+      "label": "Rótulos Personalizados dos Workspaces"
+    },
+    "empty_background": {
+      "label": "Fundo Vazio"
+    },
+    "empty_foreground": {
+      "label": "Texto Vazio"
+    },
+    "empty_underline": {
+      "label": "Sublinhado Vazio"
+    },
+    "focused_background": {
+      "label": "Fundo em Foco"
+    },
+    "focused_foreground": {
+      "label": "Texto em Foco"
+    },
+    "focused_underline": {
+      "label": "Sublinhado em Foco"
+    },
+    "font_min": {
+      "label": "Tamanho Mínimo da Fonte"
+    },
+    "font_mode": {
+      "auto": "Automático (ajusta ao bloco)",
+      "default": "Padrão da barra",
+      "fixed": "Fixo",
+      "label": "Tamanho da Fonte"
+    },
+    "font_size": {
+      "label": "Tamanho da Fonte"
+    },
+    "gap": {
+      "label": "Espaço Entre Blocos"
+    },
+    "hide_first": {
+      "label": "Ocultar Primeiro Workspace"
+    },
+    "hide_last": {
+      "label": "Ocultar Último Workspace"
+    },
+    "inactive_height": {
+      "description": "Altura dos workspaces sem foco em relação ao focado, de 0.5 a 1.0. 1.0 mantém o mesmo tamanho.",
+      "label": "Altura do Bloco Inativo"
+    },
+    "inactive_length": {
+      "label": "Comprimento da Pílula Inativa"
+    },
+    "inactive_padding": {
+      "label": "Espaçamento da Pílula Inativa"
+    },
+    "min_workspaces": {
+      "description": "Sempre mostra pelo menos essa quantidade de workspaces, mesmo que ainda não existam. 0 mostra apenas os existentes.",
+      "label": "Mínimo de Workspaces"
+    },
+    "occupied_background": {
+      "label": "Fundo Ocupado"
+    },
+    "occupied_foreground": {
+      "label": "Texto Ocupado"
+    },
+    "occupied_underline": {
+      "label": "Sublinhado Ocupado"
+    },
+    "pill_length": {
+      "description": "Comprimento mínimo como múltiplo da altura da pílula; rótulos podem ultrapassar esse valor.",
+      "label": "Comprimento da Pílula"
+    },
+    "pill_size_mode": {
+      "fit_content": "Ajustar ao Conteúdo",
+      "fixed_length": "Comprimento Fixo",
+      "label": "Modo de Tamanho da Pílula"
+    },
+    "radius": {
+      "label": "Raio do Bloco"
+    },
+    "show_label": {
+      "label": "Mostrar Rótulo"
+    },
+    "show_underline": {
+      "label": "Mostrar Sublinhado"
+    },
+    "state_color": {
+      "description": "Transparente mantém a cor de texto padrão, sem destaque."
+    },
+    "underline_position": {
+      "bottom": "Embaixo",
+      "label": "Posição do sublinhado",
+      "top": "Em cima"
+    },
+    "underline_width": {
+      "description": "Em pixels, em passos de 0.5; 0 desativa o sublinhado. Disponível apenas com altura total do bloco.",
+      "label": "Espessura do Sublinhado"
+    }
+  }
 }

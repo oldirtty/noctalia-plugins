@@ -445,18 +445,25 @@ local function render()
     ))
   end
   local chips = {}
+  local anyActive = false
 
   for _, ws in ipairs(items) do
+    anyActive = anyActive or ws.active
     table.insert(chips, buildChip(ws, layout, cfg))
   end
 
   local container = layout.vertical and ui.column or ui.row
-  local inner = container({ gap = snapUi(layout, cfg.gap), align = "center" }, chips)
+  -- Fixed at full block thickness so shorter (unfocused) chips stay centered even when none is focused
+  local inner = container({ gap = snapUi(layout, cfg.gap), align = "center", [layout.sizeProp] = layout.thickness }, chips)
 
   -- Full-thickness wrapper with a spacer, so the block is centered instead of sitting at the top
   local spacer = ui.box({ key = "v-spacer", [layout.sizeProp] = layout.offset })
   local wrapper = layout.vertical and ui.row or ui.column
-  barWidget.render(wrapper({ [layout.sizeProp] = layout.outer }, { spacer, inner }))
+  -- The key flips when no visible chip is focused, so the bar rebuilds the root and re-measures the width
+  barWidget.render(wrapper({
+    key = anyActive and "ws-root-focused" or "ws-root-unfocused",
+    [layout.sizeProp] = layout.outer,
+  }, { spacer, inner }))
 end
 
 -- Animation loop

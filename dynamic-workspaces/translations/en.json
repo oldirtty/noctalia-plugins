@@ -1,48 +1,117 @@
 {
-  "settings.active_length.label": "Active Pill Length",
-  "settings.active_padding.label": "Active Pill Padding",
-  "settings.animation_duration.description": "How long a block takes to grow or shrink when the active workspace changes. 0 disables the animation.",
-  "settings.animation_duration.label": "Animation Duration (ms)",
-  "settings.background_opacity.label": "Background Opacity",
-  "settings.block_height.description": "Bar height, from 0.3 to 1.0.",
-  "settings.block_height.label": "Block Height",
-  "settings.custom_labels.description": "One entry per workspace, in order. Workspaces beyond the list show their number.",
-  "settings.custom_labels.label": "Custom Workspace Labels",
-  "settings.empty_background.label": "Empty Background",
-  "settings.empty_foreground.label": "Empty Foreground",
-  "settings.empty_underline.label": "Empty Underline",
-  "settings.focused_background.label": "Focused Background",
-  "settings.focused_foreground.label": "Focused Foreground",
-  "settings.focused_underline.label": "Focused Underline",
-  "settings.font_min.label": "Minimum Font Size",
-  "settings.font_mode.auto": "Auto (fit to block)",
-  "settings.font_mode.default": "Bar default",
-  "settings.font_mode.fixed": "Fixed",
-  "settings.font_mode.label": "Font Size",
-  "settings.font_size.label": "Font Size",
-  "settings.gap.label": "Gap",
-  "settings.hide_first.label": "Hide First Workspace",
-  "settings.hide_last.label": "Hide Last Workspace",
-  "settings.inactive_height.description": "Height of unfocused workspaces relative to the focused one, from 0.5 to 1.0. 1.0 keeps the same size.",
-  "settings.inactive_height.label": "Inactive Block Height",
-  "settings.inactive_length.label": "Inactive Pill Length",
-  "settings.inactive_padding.label": "Inactive Pill Padding",
-  "settings.min_workspaces.description": "Always show at least this many workspaces, even if they don't exist yet. 0 shows only the existing ones.",
-  "settings.min_workspaces.label": "Minimum Workspaces",
-  "settings.occupied_background.label": "Occupied Background",
-  "settings.occupied_foreground.label": "Occupied Foreground",
-  "settings.occupied_underline.label": "Occupied Underline",
-  "settings.pill_length.description": "Minimum length as a multiplier of the pill height; labels may expand beyond this.",
-  "settings.pill_size_mode.fit_content": "Fit to Content",
-  "settings.pill_size_mode.fixed_length": "Fixed Length",
-  "settings.pill_size_mode.label": "Pill Sizing Mode",
-  "settings.radius.label": "Block Radius",
-  "settings.show_label.label": "Show Label",
-  "settings.show_underline.label": "Show Underline",
-  "settings.state_color.description": "Transparent keeps the default text color with no highlight.",
-  "settings.underline_position.bottom": "Bottom",
-  "settings.underline_position.label": "Underline position",
-  "settings.underline_position.top": "Top",
-  "settings.underline_width.description": "In pixels, steps of 0.5; 0 turns the underline off. Only available at full block height.",
-  "settings.underline_width.label": "Underline Width"
+  "settings": {
+    "active_length": {
+      "label": "Active Pill Length"
+    },
+    "active_padding": {
+      "label": "Active Pill Padding"
+    },
+    "animation_duration": {
+      "description": "How long a block takes to grow or shrink when the active workspace changes. 0 disables the animation.",
+      "label": "Animation Duration (ms)"
+    },
+    "background_opacity": {
+      "label": "Background Opacity"
+    },
+    "block_height": {
+      "description": "Bar height, from 0.3 to 1.0.",
+      "label": "Block Height"
+    },
+    "custom_labels": {
+      "description": "One entry per workspace, in order. Workspaces beyond the list show their number.",
+      "label": "Custom Workspace Labels"
+    },
+    "empty_background": {
+      "label": "Empty Background"
+    },
+    "empty_foreground": {
+      "label": "Empty Foreground"
+    },
+    "empty_underline": {
+      "label": "Empty Underline"
+    },
+    "focused_background": {
+      "label": "Focused Background"
+    },
+    "focused_foreground": {
+      "label": "Focused Foreground"
+    },
+    "focused_underline": {
+      "label": "Focused Underline"
+    },
+    "font_min": {
+      "label": "Minimum Font Size"
+    },
+    "font_mode": {
+      "auto": "Auto (fit to block)",
+      "default": "Bar default",
+      "fixed": "Fixed",
+      "label": "Font Size"
+    },
+    "font_size": {
+      "label": "Font Size"
+    },
+    "gap": {
+      "label": "Gap"
+    },
+    "hide_first": {
+      "label": "Hide First Workspace"
+    },
+    "hide_last": {
+      "label": "Hide Last Workspace"
+    },
+    "inactive_height": {
+      "description": "Height of unfocused workspaces relative to the focused one, from 0.5 to 1.0. 1.0 keeps the same size.",
+      "label": "Inactive Block Height"
+    },
+    "inactive_length": {
+      "label": "Inactive Pill Length"
+    },
+    "inactive_padding": {
+      "label": "Inactive Pill Padding"
+    },
+    "min_workspaces": {
+      "description": "Always show at least this many workspaces, even if they don't exist yet. 0 shows only the existing ones.",
+      "label": "Minimum Workspaces"
+    },
+    "occupied_background": {
+      "label": "Occupied Background"
+    },
+    "occupied_foreground": {
+      "label": "Occupied Foreground"
+    },
+    "occupied_underline": {
+      "label": "Occupied Underline"
+    },
+    "pill_length": {
+      "description": "Minimum length as a multiplier of the pill height; labels may expand beyond this.",
+      "label": "Pill Length"
+    },
+    "pill_size_mode": {
+      "fit_content": "Fit to Content",
+      "fixed_length": "Fixed Length",
+      "label": "Pill Sizing Mode"
+    },
+    "radius": {
+      "label": "Block Radius"
+    },
+    "show_label": {
+      "label": "Show Label"
+    },
+    "show_underline": {
+      "label": "Show Underline"
+    },
+    "state_color": {
+      "description": "Transparent keeps the default text color with no highlight."
+    },
+    "underline_position": {
+      "bottom": "Bottom",
+      "label": "Underline position",
+      "top": "Top"
+    },
+    "underline_width": {
+      "description": "In pixels, steps of 0.5; 0 turns the underline off. Only available at full block height.",
+      "label": "Underline Width"
+    }
+  }
 }
