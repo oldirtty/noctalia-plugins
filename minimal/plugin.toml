@@ -9,7 +9,7 @@ tags        = ["minimal", "wifi", "bluetooth", "layout"]
 dependencies = ["networkmanager", "bluez"]
 
 [[widget]]
-id    = "wifi"
+id    = "net"
 entry = "network.luau"
 
   [widget.actions]
@@ -51,6 +51,17 @@ entry = "bluetooth.luau"
 [[widget]]
 id    = "layout"
 entry = "layout.luau"
+
+  [[widget.setting]]
+  key       = "case"
+  type      = "select"
+  label_key = "settings.case.label"
+  default   = "capitalize"
+  options   = [
+    { value = "capitalize", label_key = "settings.case.capitalize" },
+    { value = "uppercase",  label_key = "settings.case.uppercase" },
+    { value = "lowercase",  label_key = "settings.case.lowercase" },
+  ]
 
   [[widget.setting]]
   key       = "use_custom_color"

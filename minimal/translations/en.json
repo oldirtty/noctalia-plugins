@@ -1,4 +1,16 @@
 {
-  "settings.use_custom_color.label": "Override text color",
-  "settings.custom_color.label": "Text color"
+  "settings": {
+    "use_custom_color": {
+      "label": "Override text color"
+    },
+    "custom_color": {
+      "label": "Text color"
+    },
+    "case": {
+      "label": "Text case",
+      "capitalize": "Capitalize",
+      "uppercase": "UPPERCASE",
+      "lowercase": "lowercase"
+    }
+  }
 }
