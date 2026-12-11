@@ -7,7 +7,7 @@ license = "MIT"
 icon = "network"
 description = "Network bar widget: wired/Wi-Fi/off icons, live tooltip, peek label, per-icon glyph or image."
 tags = ["widget", "network"]
-dependencies = ["networkmanager", "iproute2", "imagemagick (only for Colorize Custom Image)"]
+dependencies = ["networkmanager", "iproute2"]
 
 [[widget]]
 id = "widget"

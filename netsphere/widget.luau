@@ -7,31 +7,49 @@ local tr = noctalia.tr
 local S = net.state
 
 local SLOTS = { "wifi_strong", "wifi_medium", "wifi_weak", "wifi_disconnected", "ethernet", "off" }
+local TICK_MS = 1000
 
 local cfg = {
-  showLabel = noctalia.getConfig("show_label") ~= false,
-  glyphAfter = noctalia.getConfig("glyph_position") == "after",
-  peek = noctalia.getConfig("peek") == true,
-  peekDelay = noctalia.getConfig("peek_delay_ms") or 100,
-  hideOff = noctalia.getConfig("hide_when_off") == true,
-  hideDisconnected = noctalia.getConfig("hide_when_disconnected") == true,
-  colorize = noctalia.getConfig("colorize_custom_image") == true,
-  size = noctalia.getConfig("image_size") or 16,
+  showLabel = true,
+  glyphAfter = false,
+  peek = false,
+  peekDelay = 100,
+  hideOff = false,
+  hideDisconnected = false,
+  colorize = false,
+  size = 16,
   glyphs = {},
   images = {},
 }
-for _, slot in ipairs(SLOTS) do
-  cfg.glyphs[slot] = noctalia.getConfig("glyph_" .. slot)
-  cfg.images[slot] = noctalia.getConfig("image_" .. slot)
-end
 
-local TICK_MS = 1000
-local peeking = cfg.showLabel and cfg.peek
+local peeking = false
 local hovering = false
 local revealed = false
 local hoverSince = 0
 
 local render
+
+local function reloadConfig()
+  cfg.showLabel = noctalia.getConfig("show_label") ~= false
+  cfg.glyphAfter = noctalia.getConfig("glyph_position") == "after"
+  cfg.peek = noctalia.getConfig("peek") == true
+  cfg.peekDelay = noctalia.getConfig("peek_delay_ms") or 100
+  cfg.hideOff = noctalia.getConfig("hide_when_off") == true
+  cfg.hideDisconnected = noctalia.getConfig("hide_when_disconnected") == true
+  cfg.colorize = noctalia.getConfig("colorize_custom_image") == true
+  cfg.size = noctalia.getConfig("image_size") or 16
+
+  for _, slot in ipairs(SLOTS) do
+    cfg.glyphs[slot] = noctalia.getConfig("glyph_" .. slot)
+    cfg.images[slot] = noctalia.getConfig("image_" .. slot)
+  end
+
+  peeking = cfg.showLabel and cfg.peek
+  if not peeking then
+    hovering = false
+    revealed = false
+  end
+end
 
 -- ---------- text ----------
 
@@ -70,7 +88,25 @@ local function tooltip()
   return rows
 end
 
--- ---------- render ----------
+-- ---------- hover & render ----------
+
+local function onWidgetHover(state)
+  if not peeking then return end
+  if state == "true" then
+    hovering = true
+    hoverSince = noctalia.nowMs()
+    if cfg.peekDelay <= 0 then
+      revealed = true
+    else
+      noctalia.setUpdateInterval(50) -- fine tick only while waiting for the delay
+    end
+  else
+    hovering = false
+    revealed = false
+    noctalia.setUpdateInterval(TICK_MS)
+  end
+  render()
+end
 
 render = function()
   local hidden = (cfg.hideOff and S.mode == "off")
@@ -79,7 +115,7 @@ render = function()
   if hidden then return end
 
   local children = {}
-  local iconNode = icon.node(icon.slot(S), cfg, render)
+  local iconNode = icon.node(icon.slot(S), cfg)
   local labelNode = nil
   if cfg.showLabel and (not cfg.peek or revealed) then
     local text = labelText()
@@ -100,28 +136,16 @@ render = function()
     key = "root",
     gap = 6,
     align = "center",
-    onHover = peeking and "onWidgetHover" or nil,
+    onHover = peeking and onWidgetHover or nil,
   }, children))
   barWidget.setTooltip(tooltip())
 end
 
 -- ---------- callbacks ----------
 
-function onWidgetHover(state)
-  if not peeking then return end
-  if state == "true" then
-    hovering = true
-    hoverSince = noctalia.nowMs()
-    if cfg.peekDelay <= 0 then
-      revealed = true
-    else
-      noctalia.setUpdateInterval(50) -- fine tick only while waiting for the delay
-    end
-  else
-    hovering = false
-    revealed = false
-    noctalia.setUpdateInterval(TICK_MS)
-  end
+function onConfigChanged()
+  reloadConfig()
+  noctalia.setUpdateInterval(TICK_MS)
   render()
 end
 
@@ -141,6 +165,7 @@ end
 
 -- ---------- start ----------
 
+reloadConfig()
 noctalia.setUpdateInterval(TICK_MS)
 net.onChange = render
 net.start()
